@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMPIAMAXPRO - Estructura Organizacional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .node-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .node-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .connector-v {
+            width: 2px;
+            background-color: #94a3b8;
+            margin: 0 auto;
+            height: 30px;
+        }
+        .connector-h {
+            height: 2px;
+            background-color: #94a3b8;
+            width: 80%;
+            margin: 0 auto;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            z-index: 100;
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .level-badge {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+        .op-node {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .op-node:hover {
+            background-color: #f1f5f9;
+            border-color: #3b82f6;
+            transform: scale(1.02);
+        }
+        .logo-container {
+            background-color: white;
+            border: 4px double #bfdbfe;
+            border-radius: 0.75rem;
+            width: 7rem;
+            height: 7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+        }
+        .logo-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-900">
+
+    <div class="max-w-7xl mx-auto p-6 md:p-12">
+        <!-- Encabezado Principal -->
+        <header class="bg-white rounded-2xl shadow-md p-8 mb-16 flex flex-col md:flex-row items-center justify-between border-b-8 border-blue-800">
+            <div class="flex items-center gap-6 mb-6 md:mb-0">
+                <div class="group relative logo-container">
+                    <!-- Imagen del logo con ruta local -->
+                    <img id="logo-img" 
+                         src="limpiamaxpro.png" 
+                         alt="Logo LIMPIAMAXPRO" 
+                         class="logo-img"
+                         onerror="this.src='https://ui-avatars.com/api/?name=L+P&background=003366&color=fff&size=128'">
+                    
+                    <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors"></div>
+                </div>
+                <div>
+                    <h1 class="text-4xl font-black text-blue-900 tracking-tight">LIMPIAMAXPRO</h1>
+                    <p class="text-blue-600 font-bold uppercase tracking-widest text-xs flex items-center gap-2">
+                        <span class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
+                        Sistemas de Limpieza Profesional
+                    </p>
+                </div>
+            </div>
+            <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 text-center md:text-right">
+                <p class="text-xs font-bold text-blue-400 uppercase">Estructura Organizacional</p>
+                <p class="text-lg font-serif italic text-blue-900">"Calidad que se nota, confianza que se siente"</p>
+            </div>
+        </header>
+
+        <!-- Contenedor del Organigrama -->
+        <div class="overflow-x-auto pb-12">
+            <div class="min-w-[1100px] flex flex-col items-center">
+                
+                <!-- NIVEL 1 -->
+                <div class="relative group">
+                    <div class="level-badge bg-blue-900 text-white mx-auto block w-fit">Nivel 1: Estratégico</div>
+                    <div class="node-card bg-blue-900 text-white p-8 rounded-2xl text-center w-72 shadow-xl border-4 border-blue-800" onclick="showFunctions('direccion')">
+                        <h3 class="font-black text-xl uppercase mb-1">Dirección General</h3>
+                        <p class="text-blue-200 text-sm font-medium">CEO / Gerencia General</p>
+                    </div>
+                </div>
+
+                <div class="connector-v h-12"></div>
+                <div class="connector-h w-[80%]"></div>
+                
+                <div class="flex justify-between w-[80%]">
+                    <div class="connector-v"></div>
+                    <div class="connector-v"></div>
+                    <div class="connector-v"></div>
+                    <div class="connector-v"></div>
+                    <div class="connector-v"></div>
+                </div>
+
+                <!-- NIVEL 2 Y 3 -->
+                <div class="grid grid-cols-5 gap-4 w-full">
+                    
+                    <!-- Operaciones -->
+                    <div class="flex flex-col items-center">
+                        <div class="level-badge bg-blue-600 text-white">Nivel 2</div>
+                        <div class="node-card bg-white border-t-4 border-blue-600 p-5 rounded-xl shadow-md text-center w-full h-32 flex flex-col justify-center" onclick="showFunctions('operaciones')">
+                            <h4 class="font-bold text-blue-900 text-sm uppercase mb-1">Operaciones</h4>
+                            <p class="text-[11px] text-slate-500 font-semibold leading-tight">Servicio y Logística</p>
+                        </div>
+                        <div class="connector-v"></div>
+                        <div class="level-badge bg-slate-400 text-white mb-1">Nivel 3</div>
+                        <div class="op-node bg-slate-200 p-3 rounded-lg text-[11px] font-bold text-slate-700 text-center w-full border border-slate-300 shadow-sm uppercase tracking-tighter" onclick="showFunctions('supervisor')">
+                            Supervisores de Cuadrilla
+                        </div>
+                    </div>
+
+                    <!-- Capital Humano -->
+                    <div class="flex flex-col items-center">
+                        <div class="level-badge bg-blue-600 text-white">Nivel 2</div>
+                        <div class="node-card bg-white border-t-4 border-blue-600 p-5 rounded-xl shadow-md text-center w-full h-32 flex flex-col justify-center" onclick="showFunctions('capital_humano')">
+                            <h4 class="font-bold text-blue-900 text-sm uppercase mb-1">Capital Humano</h4>
+                            <p class="text-[11px] text-slate-500 font-semibold leading-tight">Talento y Cultura</p>
+                        </div>
+                        <div class="connector-v"></div>
+                        <div class="level-badge bg-slate-400 text-white mb-1">Nivel 3</div>
+                        <div class="op-node bg-slate-200 p-3 rounded-lg text-[11px] font-bold text-slate-700 text-center w-full border border-slate-300 shadow-sm uppercase tracking-tighter" onclick="showFunctions('instructor')">
+                            Coordinadores de Capacitación
+                        </div>
+                    </div>
+
+                    <!-- Comercial -->
+                    <div class="flex flex-col items-center">
+                        <div class="level-badge bg-blue-600 text-white">Nivel 2</div>
+                        <div class="node-card bg-white border-t-4 border-blue-600 p-5 rounded-xl shadow-md text-center w-full h-32 flex flex-col justify-center" onclick="showFunctions('comercial')">
+                            <h4 class="font-bold text-blue-900 text-sm uppercase mb-1">Comercial</h4>
+                            <p class="text-[11px] text-slate-500 font-semibold leading-tight">Ventas y Marketing</p>
+                        </div>
+                        <div class="connector-v"></div>
+                        <div class="level-badge bg-slate-400 text-white mb-1">Nivel 3</div>
+                        <div class="op-node bg-slate-200 p-3 rounded-lg text-[11px] font-bold text-slate-700 text-center w-full border border-slate-300 shadow-sm uppercase tracking-tighter" onclick="showFunctions('ejecutivo')">
+                            Ejecutivos de Cuenta
+                        </div>
+                    </div>
+
+                    <!-- Administración/Finanzas -->
+                    <div class="flex flex-col items-center">
+                        <div class="level-badge bg-blue-600 text-white">Nivel 2</div>
+                        <div class="node-card bg-white border-t-4 border-blue-600 p-5 rounded-xl shadow-md text-center w-full h-32 flex flex-col justify-center" onclick="showFunctions('finanzas')">
+                            <h4 class="font-bold text-blue-900 text-sm uppercase mb-1">Administración</h4>
+                            <p class="text-[11px] text-slate-500 font-semibold leading-tight">Finanzas y Compras</p>
+                        </div>
+                        <div class="connector-v"></div>
+                        <div class="level-badge bg-slate-400 text-white mb-1">Nivel 3</div>
+                        <div class="op-node bg-slate-200 p-3 rounded-lg text-[11px] font-bold text-slate-700 text-center w-full border border-slate-300 shadow-sm uppercase tracking-tighter" onclick="showFunctions('auxiliar')">
+                            Auxiliares Administrativos
+                        </div>
+                    </div>
+
+                    <!-- Calidad -->
+                    <div class="flex flex-col items-center">
+                        <div class="level-badge bg-blue-600 text-white">Nivel 2</div>
+                        <div class="node-card bg-white border-t-4 border-blue-600 p-5 rounded-xl shadow-md text-center w-full h-32 flex flex-col justify-center" onclick="showFunctions('calidad')">
+                            <h4 class="font-bold text-blue-900 text-sm uppercase mb-1">Gestión Calidad</h4>
+                            <p class="text-[11px] text-slate-500 font-semibold leading-tight">Auditoría y Normas</p>
+                        </div>
+                        <div class="connector-v"></div>
+                        <div class="level-badge bg-slate-400 text-white mb-1">Nivel 3</div>
+                        <div class="op-node bg-slate-200 p-3 rounded-lg text-[11px] font-bold text-slate-700 text-center w-full border border-slate-300 shadow-sm uppercase tracking-tighter" onclick="showFunctions('inspector')">
+                            Inspectores de Sanidad
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Pie de página -->
+        <footer class="mt-20 p-8 bg-white rounded-2xl shadow-inner border border-slate-200 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-slate-400 text-xs mb-4 md:mb-0">
+                <p>Estructura Organizacional de LIMPIAMAXPRO</p>
+            </div>
+            <div class="text-center md:text-right border-l-4 border-blue-800 pl-6">
+                <p class="text-slate-500 text-xs uppercase font-bold tracking-widest">Responsable de Diseño Organizacional:</p>
+                <p class="text-2xl font-black text-blue-900">Lic. Hugo Alberto Acebedo Cruz</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal de Funciones -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-10 shadow-2xl mx-4 transform transition-all border-b-8 border-blue-600" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h2 id="modal-title" class="text-2xl font-black text-blue-900 uppercase leading-tight"></h2>
+                    <div class="h-1 w-16 bg-blue-500 mt-1"></div>
+                </div>
+                <button onclick="closeModal()" class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-red-100 hover:text-red-500 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <ul id="modal-list" class="space-y-4 text-slate-700">
+                <!-- Contenido dinámico -->
+            </ul>
+            <div class="mt-10">
+                <button onclick="closeModal()" class="w-full bg-blue-900 text-white font-bold py-4 rounded-xl hover:shadow-lg transition-all">Cerrar Detalle</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            direccion: {
+                title: "Dirección General (Nivel 1)",
+                functions: [
+                    "Establecer la visión estratégica y objetivos comerciales de LIMPIAMAXPRO.",
+                    "Aprobar inversiones en tecnología y maquinaria industrial.",
+                    "Representar a la empresa en la negociación de contratos corporativos de alto nivel.",
+                    "Supervisar el cumplimiento de metas mensuales de cada dirección funcional.",
+                    "Garantizar la salud financiera y legal de la organización."
+                ]
+            },
+            operaciones: {
+                title: "Dirección de Operaciones (Nivel 2)",
+                functions: [
+                    "Optimización de rutas y tiempos de servicio mediante software logístico de LIMPIAMAXPRO.",
+                    "Control de inventario centralizado de químicos y equipos.",
+                    "Gestión del mantenimiento preventivo de la flota vehicular.",
+                    "Implementación de protocolos de limpieza especializada (salud, industria).",
+                    "Garantizar la disponibilidad inmediata de personal ante emergencias."
+                ]
+            },
+            supervisor: {
+                title: "Supervisor de Cuadrilla (Nivel 3)",
+                functions: [
+                    "Inspección directa del trabajo en sitio para asegurar el estándar LIMPIAMAXPRO.",
+                    "Liderar y motivar al personal operativo en sus jornadas diarias.",
+                    "Gestionar la entrega y uso correcto de insumos por cada empleado.",
+                    "Reportar incidencias técnicas o desperfectos en instalaciones del cliente.",
+                    "Validar el cumplimiento de horarios y asistencia del personal a su cargo."
+                ]
+            },
+            capital_humano: {
+                title: "Dirección de Capital Humano (Nivel 2)",
+                functions: [
+                    "Diseño de planes de carrera y retención de talento operativo de LIMPIAMAXPRO.",
+                    "Gestión integral de nómina, IMSS y prestaciones de ley.",
+                    "Supervisión del programa de bienestar y clima organizacional.",
+                    "Asegurar el cumplimiento de normativas de seguridad industrial.",
+                    "Mediación en conflictos laborales y atención al personal."
+                ]
+            },
+            instructor: {
+                title: "Coordinador de Capacitación (Nivel 3)",
+                functions: [
+                    "Impartir talleres teóricos y prácticos sobre técnicas de limpieza LIMPIAMAXPRO.",
+                    "Evaluar y certificar las competencias del nuevo personal contratado.",
+                    "Actualizar manuales sobre el uso seguro de químicos y maquinaria.",
+                    "Capacitar en protocolos de atención al cliente y presencia profesional.",
+                    "Diseñar evaluaciones de desempeño técnico para ascensos internos."
+                ]
+            },
+            comercial: {
+                title: "Dirección Comercial (Nivel 2)",
+                functions: [
+                    "Estrategia de posicionamiento de la marca LIMPIAMAXPRO.",
+                    "Análisis de precios de mercado para mantener ofertas competitivas.",
+                    "Supervisión del embudo de ventas y cierre de nuevos negocios.",
+                    "Gestión de relaciones públicas y patrocinios estratégicos.",
+                    "Desarrollo de nuevos servicios (limpieza de altura, desinfección, etc.)."
+                ]
+            },
+            ejecutivo: {
+                title: "Ejecutivo de Cuenta (Nivel 3)",
+                functions: [
+                    "Prospección de nuevos clientes para LIMPIAMAXPRO.",
+                    "Elaboración de cotizaciones detalladas ajustadas a las necesidades del cliente.",
+                    "Seguimiento post-venta para garantizar la satisfacción y renovación.",
+                    "Identificar oportunidades de servicios adicionales.",
+                    "Administrar la base de datos de clientes en el sistema CRM."
+                ]
+            },
+            finanzas: {
+                title: "Dirección de Administración (Nivel 2)",
+                functions: [
+                    "Control de flujo de efectivo y planeación financiera mensual en LIMPIAMAXPRO.",
+                    "Negociación con proveedores clave para obtener mejores precios.",
+                    "Supervisión del cumplimiento fiscal y contable ante las autoridades.",
+                    "Auditoría interna de gastos operativos de cada sucursal.",
+                    "Gestión de cobranza efectiva para mantener la liquidez."
+                ]
+            },
+            auxiliar: {
+                title: "Auxiliar Administrativo (Nivel 3)",
+                functions: [
+                    "Procesamiento de facturas y órdenes de compra de insumos.",
+                    "Organización de archivos físicos y digitales.",
+                    "Apoyo en la gestión de cuentas por pagar y conciliaciones bancarias.",
+                    "Atención telefónica de primer contacto y recepción.",
+                    "Elaboración de reportes semanales de gastos operativos."
+                ]
+            },
+            calidad: {
+                title: "Dirección de Gestión de Calidad (Nivel 2)",
+                functions: [
+                    "Establecimiento de indicadores de calidad (KPIs) para LIMPIAMAXPRO.",
+                    "Supervisión del cumplimiento de normativas ISO o de higiene.",
+                    "Gestión del sistema de quejas y sugerencias del cliente.",
+                    "Análisis de causas raíz ante fallas en el servicio y planes de mejora.",
+                    "Garantizar la estandarización de procesos en todas las unidades."
+                ]
+            },
+            inspector: {
+                title: "Inspector de Sanidad e Higiene (Nivel 3)",
+                functions: [
+                    "Realizar pruebas de detección de suciedad tras limpiezas críticas.",
+                    "Validar el uso correcto de Equipo de Protección Personal (EPP).",
+                    "Verificar el etiquetado y almacenamiento seguro de sustancias químicas.",
+                    "Emitir reportes técnicos de liberación de áreas para clientes.",
+                    "Supervisar el manejo adecuado de residuos."
+                ]
+            }
+        };
+
+        function showFunctions(area) {
+            const areaData = data[area];
+            if (!areaData) return;
+            
+            document.getElementById('modal-title').innerText = areaData.title;
+            const list = document.getElementById('modal-list');
+            list.innerHTML = '';
+            areaData.functions.forEach(func => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-4 p-4 bg-slate-50 rounded-xl border-l-4 border-blue-500 shadow-sm';
+                li.innerHTML = `<span class="bg-blue-600 text-white font-black rounded-full px-2 py-0.5 text-[8px] mt-1 uppercase">INFO</span> 
+                                <span class="text-sm font-medium leading-snug">${func}</span>`;
+                list.appendChild(li);
+            });
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
